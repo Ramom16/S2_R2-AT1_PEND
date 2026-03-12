@@ -1,22 +1,31 @@
-const input = document.getElementById("inputItem");
+const input = document.getElementById("inputTarefa");
 const botao = document.getElementById("btnAdicionar");
-const lista = document.getElementById("lista");
+const lista = document.getElementById("listaTarefas");
+const mensagem = document.getElementById("mensagem");
 
 botao.addEventListener("click", function () {
-  const valor = input.value;
 
-  if (valor === "") { // O === vai verificar se o campo é igual "" que igual a vazio
-    alert("Digite um item!");
-    return;
-  }
+    const tarefa = input.value.trim();
 
-  const novoItem = document.createElement("li");
+    
+    if (tarefa === "") { // o === vai verificar se o campo é vazio ou algum espaço em branco
 
-  novoItem.classList.add("list-group-item");
+        mensagem.textContent = "Tarefa vazia!";
+        mensagem.className = "text-danger fw-bold"; // a mensagem de erro vai ficar vermelho por causa do text-danger 
 
-  novoItem.textContent = valor;
+        return;
+    }
 
-  lista.appendChild(novoItem); // O appendChild vai adicionar um novo item na lista
+    const novoItem = document.createElement("li");
 
-  input.value = "";
+    novoItem.className = "list-group-item";
+
+    novoItem.textContent = tarefa;
+
+    lista.appendChild(novoItem);
+
+    input.value = "";
+
+    mensagem.textContent = "Tarefa adicionada com sucesso!";
+    mensagem.className = "text-success fw-bold";// a mensagem de sucesso vai ficar verde por causa do text-success
 });

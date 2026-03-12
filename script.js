@@ -1,8 +1,22 @@
+const input = document.getElementById("inputItem");
 const botao = document.getElementById("btnAdicionar");
-const mensagem = document.getElementById("mensagem");
+const lista = document.getElementById("lista");
 
-mensagem.textContent = "Clique no botão acima para mudar este texto.";
+botao.addEventListener("click", function () {
+  const valor = input.value;
 
-botao.addEventListener("click", function() {
-    mensagem.textContent = "Texto alterado com JavaScript!";
+  if (valor === "") { // O === vai verificar se o campo é igual "" que igual a vazio
+    alert("Digite um item!");
+    return;
+  }
+
+  const novoItem = document.createElement("li");
+
+  novoItem.classList.add("list-group-item");
+
+  novoItem.textContent = valor;
+
+  lista.appendChild(novoItem); // O appendChild vai adicionar um novo item na lista
+
+  input.value = "";
 });

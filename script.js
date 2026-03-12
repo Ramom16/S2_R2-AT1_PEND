@@ -17,11 +17,18 @@ botao.addEventListener("click", function () {
     }
 
     const novoItem = document.createElement("li");
+    const btnRemover = document.createElement("button");
+    btnRemover.innerText = "Remover";
+    btnRemover.className = "btn btn-danger";
 
-    novoItem.className = "list-group-item";
+    btnRemover.addEventListener("click", function () {
+        lista.removeChild(novoItem);
+        mensagem.textContent = "Tarefa removida!";
+    });
 
-    novoItem.textContent = tarefa;
+    novoItem.className = "list-group-item d-flex justify-content-between align-items-center";
 
+    novoItem.appendChild(btnRemover);
     lista.appendChild(novoItem);
 
     input.value = "";
